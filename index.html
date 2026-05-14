@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Application — OT/ICS Security Engineer | LTTS | Shubhankar Chavan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ltts-navy:    #003057;
+    --ltts-blue:    #004f8a;
+    --ltts-mid:     #0072BC;
+    --ltts-sky:     #00A3E0;
+    --ltts-red:     #E8320B;
+    --ltts-orange:  #FF6B00;
+    --ltts-white:   #FFFFFF;
+    --ltts-offwhite:#EEF4FA;
+    --ltts-grey:    #8BA4BF;
+    --ltts-dark:    #001629;
+    --ltts-card-bg: rgba(0,80,138,0.13);
+    --glow-blue:    0 0 30px rgba(0,163,224,0.55), 0 0 80px rgba(0,114,188,0.25);
+    --glow-red:     0 0 20px rgba(232,50,11,0.55), 0 0 60px rgba(255,107,0,0.25);
+    --font-head: 'Oxanium', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ltts-dark);
+    color: var(--ltts-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── CIRCUIT BACKGROUND ─────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(0,114,188,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 85% 70%, rgba(0,80,138,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(0,25,50,0.5) 0%, transparent 70%),
+      linear-gradient(135deg, #001629 0%, #002244 50%, #001020 100%);
+    z-index: -2;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(0,114,188,0.07)' stroke-width='1'%3E%3Cpath d='M0 40h30M50 40h30M40 0v30M40 50v30'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='80' cy='0' r='2'/%3E%3Ccircle cx='0' cy='80' r='2'/%3E%3Ccircle cx='80' cy='80' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+  @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+  @keyframes pulse    { 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+  @keyframes scanline { 0%{transform:translateY(-100%);} 100%{transform:translateY(100vh);} }
+  @keyframes borderGlow {
+    0%,100% { box-shadow: 0 0 0px rgba(0,163,224,0); }
+    50%     { box-shadow: 0 0 18px rgba(0,163,224,0.6), inset 0 0 18px rgba(0,114,188,0.1); }
+  }
+  @keyframes float    { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  @keyframes glowText {
+    0%,100% { text-shadow: 0 0 20px rgba(0,163,224,0.7), 0 0 60px rgba(0,114,188,0.4); }
+    50%     { text-shadow: 0 0 40px rgba(0,163,224,1),   0 0 100px rgba(0,114,188,0.7), 0 0 160px rgba(0,163,224,0.3); }
+  }
+  @keyframes redGlow {
+    0%,100% { text-shadow: 0 0 15px rgba(232,50,11,0.6), 0 0 40px rgba(255,107,0,0.3); }
+    50%     { text-shadow: 0 0 30px rgba(232,50,11,0.9), 0 0 80px rgba(255,107,0,0.5); }
+  }
+  @keyframes shimmer {
+    0%{background-position:-400px 0;} 100%{background-position:400px 0;}
+  }
+  @keyframes rotateSlow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  /* ─── LAYOUT WRAPPER ─────────────────────────────────── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ─── TOP BADGE BAR ──────────────────────────────────── */
+  .topbar {
+    width: 100%;
+    background: linear-gradient(90deg, var(--ltts-navy), var(--ltts-blue), var(--ltts-navy));
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ltts-sky);
+    border-bottom: 1px solid rgba(0,163,224,0.3);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease both;
+  }
+  .topbar::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,163,224,0.12), transparent);
+    animation: shimmer 3s infinite;
+  }
+  .topbar-left  { display:flex; align-items:center; gap:10px; }
+  .topbar-dot   { width:7px; height:7px; border-radius:50%; background:var(--ltts-sky); animation:pulse 2s infinite; }
+
+  /* ─── HEADER ─────────────────────────────────────────── */
+  header {
+    padding: 52px 0 40px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .header-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+  .logo-frame {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff 0%, #eef4fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: var(--glow-blue);
+    animation: borderGlow 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* Fallback SVG logo if image fails */
+  .logo-svg-fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ltts-blue);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .logo-frame img.error + .logo-svg-fallback { display: flex; }
+
+  .logo-text-block {}
+  .logo-name {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ltts-white);
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  .logo-name span { color: var(--ltts-sky); }
+  .logo-sub {
+    font-size: 12px;
+    color: var(--ltts-grey);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: var(--font-head);
+  }
+
+  .header-meta {
+    text-align: right;
+    flex: 1;
+    min-width: 200px;
+  }
+  .role-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,114,188,0.25), rgba(0,163,224,0.15));
+    border: 1px solid rgba(0,163,224,0.4);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: var(--font-head);
+    text-align: right;
+  }
+  .role-badge .role-label {
+    font-size: 10px;
+    color: var(--ltts-sky);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .role-badge .role-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ltts-white);
+    line-height: 1.3;
+  }
+  .role-badge .role-type {
+    margin-top: 6px;
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .role-badge .tag {
+    font-size: 10px;
+    background: rgba(0,163,224,0.2);
+    border: 1px solid rgba(0,163,224,0.35);
+    border-radius: 20px;
+    padding: 2px 10px;
+    color: var(--ltts-sky);
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── DIVIDER LINE ───────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ltts-mid), rgba(232,50,11,0.6), var(--ltts-mid), transparent);
+    margin: 0 0 0;
+    opacity: 0.7;
+  }
+
+  /* ─── HERO SECTION ───────────────────────────────────── */
+  .hero {
+    position: relative;
+    border-radius: 20px;
+    margin: 36px 0 0;
+    padding: 56px 52px;
+    overflow: hidden;
+    background: linear-gradient(135deg,
+      rgba(0,48,87,0.8) 0%,
+      rgba(0,80,138,0.6) 40%,
+      rgba(0,114,188,0.4) 70%,
+      rgba(0,163,224,0.2) 100%);
+    border: 1px solid rgba(0,163,224,0.25);
+    box-shadow: 0 8px 64px rgba(0,50,100,0.5), inset 0 1px 0 rgba(0,163,224,0.2);
+    animation: fadeUp 0.9s ease 0.25s both;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,163,224,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,50,11,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Industrial hex grid overlay */
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='30,2 58,17 58,47 30,62 2,47 2,17' fill='none' stroke='rgba(0,163,224,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ltts-sky);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px;
+    background: linear-gradient(90deg, var(--ltts-red), var(--ltts-orange));
+    border-radius: 2px;
+  }
+
+  .hero-headline {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ltts-white);
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .hero-headline .accent-name {
+    background: linear-gradient(90deg, var(--ltts-sky), #7FD4F5, var(--ltts-sky));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+  .hero-headline .accent-role {
+    color: var(--ltts-orange);
+    -webkit-text-fill-color: var(--ltts-orange);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    line-height: 1.75;
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-stat {
+    text-align: center;
+    min-width: 90px;
+  }
+  .hero-stat .stat-val {
+    font-family: var(--font-head);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ltts-sky);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat .stat-lbl {
+    font-size: 11px;
+    color: var(--ltts-grey);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: var(--font-head);
+  }
+
+  /* ─── SECTION GENERIC ────────────────────────────────── */
+  .section {
+    margin-top: 52px;
+    animation: fadeUp 0.85s ease both;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ltts-sky);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0,163,224,0.4), transparent);
+  }
+  .section-num {
+    font-family: var(--font-head);
+    font-size: 11px;
+    color: var(--ltts-red);
+    margin-right: -6px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ─── LETTER BODY ────────────────────────────────────── */
+  .letter-body {
+    background: rgba(0,48,87,0.35);
+    border: 1px solid rgba(0,114,188,0.2);
+    border-radius: 16px;
+    padding: 40px 44px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.88);
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--ltts-sky), var(--ltts-red));
+    border-radius: 4px 0 0 4px;
+  }
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+  .letter-body strong { color: var(--ltts-sky); font-weight: 600; }
+  .letter-body em { color: rgba(255,255,255,0.95); font-style: normal; font-weight: 500; }
+
+  .salutation {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ltts-white);
+    margin-bottom: 24px;
+  }
+
+  /* ─── SKILLS PILLARS ─────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .skill-card {
+    background: linear-gradient(135deg, rgba(0,80,138,0.18), rgba(0,48,87,0.35));
+    border: 1px solid rgba(0,163,224,0.22);
+    border-radius: 14px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,114,188,0.3), 0 0 0 1px rgba(0,163,224,0.5);
+    border-color: rgba(0,163,224,0.5);
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  .skill-card.blue::before  { background: linear-gradient(90deg, var(--ltts-mid), var(--ltts-sky)); }
+  .skill-card.red::before   { background: linear-gradient(90deg, var(--ltts-red), var(--ltts-orange)); }
+  .skill-card.teal::before  { background: linear-gradient(90deg, #00B4A0, #00D4C0); }
+  .skill-card.navy::before  { background: linear-gradient(90deg, var(--ltts-navy), var(--ltts-blue)); }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .skill-card-title {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ltts-white);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .skill-card-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .skill-tag {
+    font-size: 10px;
+    font-family: var(--font-head);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,163,224,0.35);
+    color: var(--ltts-sky);
+    background: rgba(0,163,224,0.08);
+  }
+
+  /* ─── WHY LTTS BLOCK ──────────────────────────────────── */
+  .why-block {
+    background: linear-gradient(135deg, rgba(0,80,138,0.15), rgba(0,48,87,0.3));
+    border: 1px solid rgba(0,114,188,0.2);
+    border-radius: 16px;
+    padding: 36px 44px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.88);
+    position: relative;
+  }
+  .why-block p { margin-bottom: 16px; }
+  .why-block p:last-child { margin-bottom: 0; }
+
+  .why-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .why-pillar {
+    background: rgba(0,114,188,0.12);
+    border: 1px solid rgba(0,163,224,0.2);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .why-pillar-icon { font-size: 24px; margin-bottom: 8px; }
+  .why-pillar-text {
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ltts-sky);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* ─── COMMITMENT BLOCK ───────────────────────────────── */
+  .commitment-block {
+    background: linear-gradient(135deg,
+      rgba(232,50,11,0.1) 0%,
+      rgba(0,80,138,0.25) 50%,
+      rgba(0,48,87,0.4) 100%);
+    border: 1px solid rgba(232,50,11,0.25);
+    border-radius: 16px;
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .commitment-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ltts-red), var(--ltts-orange), var(--ltts-sky), var(--ltts-mid));
+  }
+  .commitment-block p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 16px;
+  }
+  .commitment-block p:last-child { margin-bottom: 0; }
+  .commitment-block strong { color: var(--ltts-orange); }
+
+  /* ─── CONTACT / SIGN-OFF ─────────────────────────────── */
+  .signoff-block {
+    background: linear-gradient(135deg, rgba(0,48,87,0.5), rgba(0,25,50,0.6));
+    border: 1px solid rgba(0,114,188,0.2);
+    border-radius: 16px;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .signoff-name {
+    font-family: var(--font-head);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ltts-white);
+    letter-spacing: 1px;
+  }
+  .signoff-name span { color: var(--ltts-sky); }
+
+  .signoff-uni {
+    font-size: 14px;
+    color: var(--ltts-grey);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    font-family: var(--font-head);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(0,114,188,0.1);
+    border: 1px solid rgba(0,114,188,0.22);
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    color: var(--ltts-white);
+  }
+  .contact-link:hover {
+    background: rgba(0,163,224,0.18);
+    border-color: rgba(0,163,224,0.5);
+    transform: translateY(-2px);
+  }
+  .contact-link .link-icon { font-size: 18px; flex-shrink: 0; }
+  .contact-link .link-label {
+    font-size: 11px;
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ltts-grey);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .contact-link .link-val {
+    font-size: 13px;
+    color: var(--ltts-sky);
+    font-weight: 500;
+  }
+
+  .hr-apply {
+    background: linear-gradient(135deg, rgba(232,50,11,0.15), rgba(0,80,138,0.2));
+    border: 1px solid rgba(232,50,11,0.3);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hr-apply .apply-label {
+    font-family: var(--font-head);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ltts-orange);
+    flex-shrink: 0;
+  }
+  .hr-apply a {
+    color: var(--ltts-white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(232,50,11,0.5);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+  .hr-apply a:hover { color: var(--ltts-orange); }
+
+  /* ─── CLOSING WISH ───────────────────────────────────── */
+  .closing-wish {
+    margin-top: 70px;
+    text-align: center;
+    padding: 60px 24px 50px;
+    position: relative;
+  }
+  .closing-wish::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 180px;
+    background: radial-gradient(ellipse, rgba(0,163,224,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing-wish-line {
+    font-family: var(--font-head);
+    font-size: clamp(16px, 3.2vw, 26px);
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ltts-sky);
+    animation: glowText 3s ease-in-out infinite;
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    letter-spacing: 0.5px;
+  }
+  .closing-wish-line .red-accent {
+    color: var(--ltts-orange);
+    animation: redGlow 3s ease-in-out infinite;
+  }
+
+  .closing-wish-sub {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    font-family: var(--font-head);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    margin-top: 0;
+    padding: 20px 20px 32px;
+    border-top: 1px solid rgba(0,114,188,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+  }
+  footer a { color: rgba(0,163,224,0.5); text-decoration: none; }
+  footer a:hover { color: var(--ltts-sky); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .hero { padding: 36px 24px; }
+    .letter-body, .why-block, .commitment-block, .signoff-block { padding: 28px 22px; }
+    .header-inner { flex-direction: column; }
+    .header-meta { text-align: left; }
+    .role-badge .role-type { justify-content: flex-start; }
+    .hero-stats { gap: 20px; }
+    .topbar { font-size: 10px; }
+  }
+
+  /* ─── SCROLL REVEAL ──────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-dot"></div>
+    <span>Confidential · Application Document</span>
+  </div>
+  <span>OT / ICS Security Engineer · LTTS 2026</span>
+</div>
+
+<div class="wrapper">
+
+  <!-- ══ HEADER ══════════════════════════════════════════ -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-frame">
+          <!-- LTTS Official Logo via public CDN -->
+          <img
+            src="https://img.logokit.com/ltts.com?size=200"
+            alt="L&T Technology Services Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-svg-fallback">
+            <!-- Inline SVG fallback mimicking LTTS branding -->
+            <svg viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg" width="70">
+              <circle cx="18" cy="25" r="16" fill="#004f8a"/>
+              <text x="18" y="21" text-anchor="middle" fill="white" font-size="9" font-weight="900" font-family="Arial">L&amp;T</text>
+              <text x="18" y="32" text-anchor="middle" fill="#00A3E0" font-size="5.5" font-family="Arial">TECHNOLOGY</text>
+              <text x="52" y="23" text-anchor="middle" fill="#003057" font-size="12" font-weight="900" font-family="Arial">LTTS</text>
+              <rect x="36" y="27" width="32" height="1.5" fill="#E8320B" rx="1"/>
+            </svg>
+          </div>
+        </div>
+        <div class="logo-text-block">
+          <div class="logo-name"><span>L&amp;T</span> Technology Services</div>
+          <div class="logo-sub">LTTS · Engineer At Heart</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="role-badge">
+          <div class="role-label">Applying For</div>
+          <div class="role-title">OT/ICS Security Engineer<br/>/ Cyber Analyst</div>
+          <div class="role-type">
+            <span class="tag">Engineering</span>
+            <span class="tag">IT · Cybersecurity</span>
+            <span class="tag">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ══ HERO ════════════════════════════════════════════ -->
+  <section class="hero reveal">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-eyebrow">Application Letter</div>
+    <h1 class="hero-headline">
+      <span class="accent-name">Shubhankar Chavan</span><br/>
+      Aspiring <span class="accent-role">OT/ICS Security Engineer</span>
+    </h1>
+    <p class="hero-sub">
+      A passionate engineer from MIT-ADT University, driven to protect critical industrial
+      infrastructure — converging OT security, ICS/SCADA expertise, and digital engineering
+      in service of LTTS's mission to build a safer, smarter world.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-val">ICS</span>
+        <span class="stat-lbl">SCADA Focus</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-val">OT</span>
+        <span class="stat-lbl">Security Core</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-val">L&amp;T</span>
+        <span class="stat-lbl">ER&amp;D Legacy</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-val">Smart</span>
+        <span class="stat-lbl">Manufacturing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SALUTATION + OPENING ═════════════════════════════ -->
+  <section class="section reveal">
+    <div class="section-title"><span class="section-num">01 /</span> Letter of Application</div>
+    <div class="letter-body">
+      <div class="salutation">Dear Hiring Team at L&amp;T Technology Services,</div>
+      <p>
+        I am writing with great enthusiasm to apply for the position of
+        <strong>OT/ICS Security Engineer / Cyber Analyst</strong> at L&amp;T Technology Services (LTTS).
+        As a technology and engineering student at <em>MIT-ADT University</em>, I have closely followed
+        LTTS's remarkable journey — from its origins within the engineering conglomerate of Larsen &amp; Toubro
+        to its present standing as a global ER&amp;D powerhouse operating across 25+ countries with revenues
+        exceeding USD 1.22 billion.
+      </p>
+      <p>
+        What genuinely sets LTTS apart, in my view, is its commitment to being an organization where
+        every individual is not just an employee, but <strong>"An Engineer At Heart."</strong>
+        That philosophy resonates deeply with me. I approach every problem — whether it is securing
+        an industrial control system or designing a resilient OT network architecture — with the
+        methodical curiosity and engineering discipline that defines LTTS's culture.
+      </p>
+      <p>
+        I respectfully submit this application and request your consideration for a role where
+        I may contribute meaningfully to LTTS's growing cybersecurity and Smart World &amp; Communication
+        practice — safeguarding industrial ecosystems that power critical infrastructure globally.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ WHY LTTS ════════════════════════════════════════ -->
+  <section class="section reveal">
+    <div class="section-title"><span class="section-num">02 /</span> Why L&amp;T Technology Services</div>
+    <div class="why-block">
+      <p>
+        LTTS occupies a uniquely powerful position at the intersection of deep engineering heritage
+        and cutting-edge digital transformation. Its 2023 acquisition of L&amp;T's
+        <strong>Smart World &amp; Communication</strong> business — spanning cybersecurity, communication
+        networks, and smart spaces — signals a bold and strategic expansion exactly into the domain
+        I am passionate about.
+      </p>
+      <p>
+        Securing Operational Technology environments demands more than traditional IT security skills —
+        it requires <strong>engineering intuition</strong>, domain knowledge of industrial protocols, and
+        the ability to think like both a plant engineer and a threat actor simultaneously. LTTS, with
+        its heritage in manufacturing plant engineering, industrial IoT, and digital transformation,
+        is precisely the environment where that multidisciplinary thinking is valued and nurtured.
+      </p>
+      <p>
+        I am excited by LTTS's work in <strong>Smart Manufacturing and IIoT</strong>, and by the opportunity
+        to contribute to securing the industrial systems that underpin those capabilities — from SCADA
+        networks on factory floors to distributed control systems in critical infrastructure sectors.
+      </p>
+      <div class="why-pillars">
+        <div class="why-pillar">
+          <div class="why-pillar-icon">🏭</div>
+          <div class="why-pillar-text">Industrial<br/>Engineering DNA</div>
+        </div>
+        <div class="why-pillar">
+          <div class="why-pillar-icon">🌐</div>
+          <div class="why-pillar-text">25+ Country<br/>Global Reach</div>
+        </div>
+        <div class="why-pillar">
+          <div class="why-pillar-icon">🔒</div>
+          <div class="why-pillar-text">Smart World<br/>Cybersecurity</div>
+        </div>
+        <div class="why-pillar">
+          <div class="why-pillar-icon">⚙️</div>
+          <div class="why-pillar-text">ER&amp;D &amp; Digital<br/>Engineering</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS / WHAT I BRING ════════════════════════════ -->
+  <section class="section reveal">
+    <div class="section-title"><span class="section-num">03 /</span> What I Bring to LTTS</div>
+    <div class="skills-grid">
+
+      <div class="skill-card blue">
+        <span class="skill-icon">🛡️</span>
+        <div class="skill-card-title">OT / ICS Security</div>
+        <div class="skill-card-desc">
+          Understanding of Operational Technology security frameworks, ICS threat modelling,
+          network segmentation, and the unique challenges of securing legacy industrial systems.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Purdue Model</span>
+          <span class="skill-tag">DMZ Design</span>
+          <span class="skill-tag">IEC 62443</span>
+        </div>
+      </div>
+
+      <div class="skill-card red">
+        <span class="skill-icon">📡</span>
+        <div class="skill-card-title">SCADA &amp; Industrial Protocols</div>
+        <div class="skill-card-desc">
+          Familiarity with SCADA architectures, industrial communication protocols, and the
+          operational continuity requirements that distinguish OT from IT environments.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Modbus</span>
+          <span class="skill-tag">DNP3</span>
+          <span class="skill-tag">OPC-UA</span>
+          <span class="skill-tag">Profinet</span>
+        </div>
+      </div>
+
+      <div class="skill-card teal">
+        <span class="skill-icon">🏗️</span>
+        <div class="skill-card-title">Smart Manufacturing</div>
+        <div class="skill-card-desc">
+          Awareness of Industry 4.0 and IIoT ecosystems — securing connected factories, edge
+          computing nodes, and the digital threads linking physical and cyber environments.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">IIoT</span>
+          <span class="skill-tag">Industry 4.0</span>
+          <span class="skill-tag">Edge Security</span>
+        </div>
+      </div>
+
+      <div class="skill-card navy">
+        <span class="skill-icon">🔍</span>
+        <div class="skill-card-title">Cyber Analysis</div>
+        <div class="skill-card-desc">
+          Analytical approach to threat intelligence, vulnerability assessment, incident response
+          planning, and risk profiling for industrial environments and critical infrastructure.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Threat Intel</span>
+          <span class="skill-tag">Risk Analysis</span>
+          <span class="skill-tag">IR Planning</span>
+        </div>
+      </div>
+
+      <div class="skill-card blue">
+        <span class="skill-icon">💻</span>
+        <div class="skill-card-title">Technical Foundation</div>
+        <div class="skill-card-desc">
+          Solid grounding in networking fundamentals, systems architecture, programming, and
+          engineering problem-solving — tools essential for any ER&amp;D environment.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Networking</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="skill-card red">
+        <span class="skill-icon">🚀</span>
+        <div class="skill-card-title">Learning Agility</div>
+        <div class="skill-card-desc">
+          As an engineering student shaped by MIT-ADT University's innovation culture, I bring
+          the adaptability and intellectual hunger that LTTS's "Engineer At Heart" philosophy demands.
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">MIT-ADT University</span>
+          <span class="skill-tag">Research-Driven</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ COMMITMENT ══════════════════════════════════════ -->
+  <section class="section reveal">
+    <div class="section-title"><span class="section-num">04 /</span> My Commitment</div>
+    <div class="commitment-block">
+      <p>
+        I understand that a role in OT/ICS cybersecurity at LTTS is not merely a job — it is a
+        responsibility. The systems I would help protect run <strong>power grids, water treatment plants,
+        manufacturing lines, and transportation networks</strong>. A failure in their security has
+        real-world consequences that extend far beyond data loss.
+      </p>
+      <p>
+        I commit to approaching every assignment with the seriousness, thoroughness, and engineering
+        discipline that such responsibility demands. I will invest continuously in my skills — pursuing
+        certifications, staying current with the rapidly evolving OT threat landscape, and contributing
+        to LTTS's knowledge base with fresh perspectives from my academic training.
+      </p>
+      <p>
+        I am eager to learn from LTTS's seasoned engineers, contribute to real-world projects, and
+        grow into a professional who embodies LTTS's mission:
+        <strong>"To engineer a smarter, safer, and more connected world."</strong>
+      </p>
+      <p style="color:rgba(255,255,255,0.6); font-size:14px; margin-top:24px; font-style:italic;">
+        I invite you to review my portfolio, GitHub projects, and professional profile using the
+        links below. I look forward to the opportunity to discuss how I can contribute to your team.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ SIGN-OFF / CONTACTS ══════════════════════════════ -->
+  <section class="section reveal">
+    <div class="section-title"><span class="section-num">05 /</span> Connect With Me</div>
+    <div class="signoff-block">
+      <div>
+        <div class="signoff-name">Shubhankar <span>Chavan</span></div>
+        <div class="signoff-uni">MIT-ADT University · Aspiring OT/ICS Security Engineer</div>
+      </div>
+
+      <div class="hr-apply">
+        <span class="apply-label">📨 HR / Careers Email</span>
+        <a href="mailto:careers@ltts.com">careers@ltts.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://careers.ltts.com" target="_blank" rel="noopener">careers.ltts.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://in.linkedin.com/jobs/l-t-technology-services-pune-jobs" target="_blank" rel="noopener">Job Portal ↗</a>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-link" href="mailto:shubhankarchavan01@gmail.com">
+          <span class="link-icon">✉️</span>
+          <span>
+            <span class="link-label">Email</span>
+            <span class="link-val">shubhankarchavan01@gmail.com</span>
+          </span>
+        </a>
+        <a class="contact-link" href="tel:+919657526862">
+          <span class="link-icon">📞</span>
+          <span>
+            <span class="link-label">Phone</span>
+            <span class="link-val">+91-9657526862</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank" rel="noopener">
+          <span class="link-icon">🌐</span>
+          <span>
+            <span class="link-label">Portfolio</span>
+            <span class="link-val">shubhankargithub.github.io</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://github.com/shubhankargithub" target="_blank" rel="noopener">
+          <span class="link-icon">💾</span>
+          <span>
+            <span class="link-label">GitHub</span>
+            <span class="link-val">github.com/shubhankargithub</span>
+          </span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank" rel="noopener">
+          <span class="link-icon">🔗</span>
+          <span>
+            <span class="link-label">LinkedIn</span>
+            <span class="link-val">linkedin.com/in/shubhankarchavan</span>
+          </span>
+        </a>
+        <a class="contact-link" href="http://g.co/kgs/Z9ug8w" target="_blank" rel="noopener">
+          <span class="link-icon">🔎</span>
+          <span>
+            <span class="link-label">Google Profile</span>
+            <span class="link-val">g.co/kgs/Z9ug8w</span>
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ CLOSING WISH ═════════════════════════════════════ -->
+  <div class="closing-wish reveal">
+    <div class="closing-wish-line">
+      "Wishing <span class="red-accent">L&amp;T Technology Services</span> continued success
+      and leadership in securing the world's critical industrial infrastructure."
+    </div>
+    <div class="closing-wish-sub">— Shubhankar Chavan · MIT-ADT University · 2026</div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Shubhankar Chavan · Application Document · All Rights Reserved</span>
+  <span>
+    <a href="https://www.ltts.com" target="_blank" rel="noopener">ltts.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://careers.ltts.com" target="_blank" rel="noopener">careers.ltts.com</a>
+  </span>
+</footer>
+
+<script>
+  // Scroll reveal observer
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Stagger cards
+  document.querySelectorAll('.skill-card').forEach((c, i) => {
+    c.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
